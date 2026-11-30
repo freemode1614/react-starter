@@ -1,0 +1,88 @@
+# Dependabot configuration for react-starter
+#
+# Tracks:
+#   - npm dependencies (package.json + pnpm-lock.yaml, detected via the
+#     `packageManager: pnpm@...` field)
+#   - Docker base images (Dockerfile: node:24-alpine, nginx:alpine)
+#
+# Design choices:
+#   - Groups keep families that must bump in lock-step in one PR
+#     (react-router/*, react + @types, tailwindcss + @tailwindcss/vite),
+#     and fold the remaining minor/patch bumps into a single PR.
+#   - Major updates stay visible for review.
+#   - Weekly on Monday, matching the sibling repos.
+#
+# Reference:
+#   https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+
+version: 2
+
+updates:
+  # ─────────────────────────────────────────────────────────────────────
+  # npm / pnpm dependencies
+  # ─────────────────────────────────────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    groups:
+      # react-router and its framework packages ship together — a mismatched
+      # @react-router/dev breaks the build.
+      react-router:
+        patterns:
+          - "react-router"
+          - "@react-router/*"
+      # react, react-dom and their type packages must stay in sync.
+      react-core:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      # tailwindcss and its vite plugin are versioned together.
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/vite"
+      # Everything else: routine minor & patch bumps in one PR.
+      minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "automated"
+    reviewers:
+      - "freemode1614"
+    open-pull-requests-limit: 8
+    versioning-strategy: "increase"
+
+  # ─────────────────────────────────────────────────────────────────────
+  # Docker base images (Dockerfile at repo root)
+  # ─────────────────────────────────────────────────────────────────────
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "docker"
+      - "automated"
+    reviewers:
+      - "freemode1614"
+    open-pull-requests-limit: 3
