@@ -27,7 +27,7 @@
 # This layer is the slowest part of cold builds. Cache-mount the pnpm store so
 # subsequent builds only fetch what's missing, never re-download unchanged
 # packages.
-FROM node:24-alpine AS deps
+FROM node:25-alpine AS deps
 RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
@@ -38,7 +38,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 # Reuse the deps layer above so we only pay for the network calls the build
 # itself makes (Vite, codegen). Source code is copied last so edits don't
 # invalidate the dependency install layer.
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 ARG WEBAPP_BASE_URL
 ENV WEBAPP_BASE_URL=${WEBAPP_BASE_URL}
 RUN corepack enable
