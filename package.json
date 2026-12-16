@@ -21,18 +21,18 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
-    "@react-router/fs-routes": "^8.1.0",
-    "@react-router/node": "^8.1.0",
+    "@react-router/fs-routes": "^8.5.4",
+    "@react-router/node": "^8.5.4",
     "isbot": "^5.2.5",
     "lucide-react": "^1.89.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-router": "^8.1.0"
+    "react-router": "^8.5.4"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@moccona/apicodegen": "^0.1.1",
-    "@react-router/dev": "^8.1.0",
+    "@react-router/dev": "^8.5.4",
     "@tailwindcss/vite": "^4.2.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
