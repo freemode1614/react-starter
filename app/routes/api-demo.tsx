@@ -1,9 +1,9 @@
 import { Activity, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
+  findPetsByStatusUsingGet,
+  getInventoryUsingGet,
   type Pet,
-  petFindByStatusUsingGet,
-  storeInventoryUsingGet,
 } from "../api/petstore";
 import { Badge } from "../components/badge";
 import { Card } from "../components/card";
@@ -36,8 +36,8 @@ export default function ApiDemo() {
     let cancelled = false;
     (async () => {
       const [petsResult, inventoryResult] = await Promise.allSettled([
-        petFindByStatusUsingGet({ status: ["available"] }),
-        storeInventoryUsingGet(),
+        findPetsByStatusUsingGet({ status: ["available"] }),
+        getInventoryUsingGet(),
       ]);
       if (cancelled) return;
       if (petsResult.status === "fulfilled") {
@@ -118,7 +118,7 @@ apiCodeGenPlugin([
 ])
 
 // generated in app/api/petstore.ts
-export async function petFindByStatusUsingGet({
+export async function findPetsByStatusUsingGet({
   status,
 }: {
   status: ("available" | "pending" | "sold")[];

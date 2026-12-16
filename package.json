@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@moccona/apicodegen": "^0.1.1",
+    "@moccona/apicodegen": "^1.1.0",
     "@react-router/dev": "^8.5.4",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^7.0.1",

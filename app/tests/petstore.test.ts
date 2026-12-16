@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { PetStatus, petFindByStatusUsingGet } from "../api/petstore";
+import { findPetsByStatusUsingGet, PetStatus } from "../api/petstore";
 
 const mockPets = [
   {
@@ -17,17 +17,19 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("petFindByStatusUsingGet calls the generated URL and types the response", async () => {
+test("findPetsByStatusUsingGet calls the generated URL and types the response", async () => {
   const fetchMock = vi
     .fn()
     .mockResolvedValue({ json: async () => mockPets } as Response);
   vi.stubGlobal("fetch", fetchMock);
 
-  const pets = await petFindByStatusUsingGet({ status: [PetStatus.available] });
+  const pets = await findPetsByStatusUsingGet({
+    status: [PetStatus.available],
+  });
 
   expect(fetchMock).toHaveBeenCalledWith(
     "https://petstore.swagger.io/v2/pet/findByStatus?status=available",
-    { method: "GET" },
+    expect.objectContaining({ method: "GET" }),
   );
   expect(pets).toEqual(mockPets);
 });
